@@ -14,7 +14,7 @@ const ShiftSchedule: React.FC = () => {
   const [newDate, setNewDate] = useState<number>(0);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    const updateSelectedDate = () => {
       const storedDateString = localStorage.getItem('selectedDate');
       if (storedDateString) {
         const storedDate = new Date(storedDateString);
@@ -25,7 +25,11 @@ const ShiftSchedule: React.FC = () => {
 
         setNewDate(daysDiff);
       }
-    }
+    };
+
+    document.addEventListener('dateSelected', updateSelectedDate);
+    updateSelectedDate();
+    return () => document.removeEventListener('dateSelected', updateSelectedDate);
   }, []);
 
   const getVal = (drift: number, forColor: boolean): ShiftType | "-" => {
